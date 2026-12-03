@@ -1,5 +1,6 @@
 variable "name" {
-  type = string
+  description = "Budget display name."
+  type        = string
 }
 
 variable "billing_account" {
@@ -19,7 +20,8 @@ variable "monitoring_project" {
 }
 
 variable "monthly_limit" {
-  type = number
+  description = "Monthly spend limit in currency_code."
+  type        = number
 }
 
 variable "currency_code" {
@@ -29,17 +31,20 @@ variable "currency_code" {
 }
 
 variable "emails" {
-  type = list(string)
+  description = "Email addresses that receive alerts."
+  type        = list(string)
 }
 
 variable "actual_thresholds" {
-  type    = list(number)
-  default = [50, 80, 100]
+  description = "Percentages of the limit at which to alert on actual spend."
+  type        = list(number)
+  default     = [50, 80, 100]
 }
 
 variable "forecast_thresholds" {
-  type    = list(number)
-  default = [100]
+  description = "Percentages of the limit at which to alert on forecasted month-end spend."
+  type        = list(number)
+  default     = [100]
 }
 
 variable "credit_types_treatment" {

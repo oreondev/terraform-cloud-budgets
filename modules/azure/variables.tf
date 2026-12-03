@@ -1,5 +1,6 @@
 variable "name" {
-  type = string
+  description = "Budget name, also used for the action group."
+  type        = string
 }
 
 variable "subscription_id" {
@@ -13,17 +14,20 @@ variable "monthly_limit" {
 }
 
 variable "emails" {
-  type = list(string)
+  description = "Email addresses that receive alerts."
+  type        = list(string)
 }
 
 variable "actual_thresholds" {
-  type    = list(number)
-  default = [50, 80, 100]
+  description = "Percentages of the limit at which to alert on actual spend."
+  type        = list(number)
+  default     = [50, 80, 100]
 }
 
 variable "forecast_thresholds" {
-  type    = list(number)
-  default = [100]
+  description = "Percentages of the limit at which to alert on forecasted month-end spend."
+  type        = list(number)
+  default     = [100]
 }
 
 variable "start_date" {
@@ -44,11 +48,13 @@ variable "create_action_group" {
 }
 
 variable "action_group_resource_group_name" {
-  type    = string
-  default = null
+  description = "Resource group for the action group. Required when create_action_group is true."
+  type        = string
+  default     = null
 }
 
 variable "tags" {
-  type    = map(string)
-  default = {}
+  description = "Tags added to the action group."
+  type        = map(string)
+  default     = {}
 }

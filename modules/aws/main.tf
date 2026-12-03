@@ -11,9 +11,13 @@ terraform {
 # One monthly cost budget with alerts at each threshold, delivered by email and an SNS topic
 # (so you can also route to Slack, PagerDuty or a Lambda).
 
+# Encryption is optional because the publishing AWS service must be allowed to
+# use the key, which only a customer managed key can grant. Set sns_kms_key_id.
+#trivy:ignore:AWS-0095
 resource "aws_sns_topic" "this" {
-  name = "${var.name}-budget-alerts"
-  tags = var.tags
+  name              = "${var.name}-budget-alerts"
+  kms_master_key_id = var.sns_kms_key_id
+  tags              = var.tags
 }
 
 data "aws_iam_policy_document" "sns" {

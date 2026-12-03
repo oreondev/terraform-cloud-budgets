@@ -38,6 +38,13 @@ variable "cost_filters" {
 }
 
 variable "tags" {
-  type    = map(string)
-  default = {}
+  description = "Tags added to the budget and the SNS topic."
+  type        = map(string)
+  default     = {}
+}
+
+variable "sns_kms_key_id" {
+  description = "KMS key (ID, ARN or alias) that encrypts the SNS topic. Use a customer managed key whose policy lets budgets.amazonaws.com use it; the AWS managed alias/aws/sns key does not allow that, and notifications would silently stop. null leaves the topic unencrypted."
+  type        = string
+  default     = null
 }

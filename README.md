@@ -56,7 +56,7 @@ See `examples/` for a complete root module per cloud.
 
 ## Validation
 
-`terraform init -backend=false && terraform validate` runs on every module in CI (see `.github/workflows/ci.yml`).
+`terraform init -backend=false && terraform validate` runs on every module in CI (see `.github/workflows/ci.yml`). `tflint` and `trivy config` run as well; HIGH and CRITICAL findings fail the build, and the one accepted finding (if any) carries a `trivy:ignore` comment with its reason.
 
 ## When alerts fire
 
