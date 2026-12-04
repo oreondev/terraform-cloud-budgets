@@ -1,13 +1,3 @@
-terraform {
-  required_version = ">= 1.5"
-  required_providers {
-    azurerm = {
-      source  = "hashicorp/azurerm"
-      version = ">= 3.70"
-    }
-  }
-}
-
 # A monthly consumption budget on a subscription with email alerts at each threshold,
 # on actual and forecasted spend. Optionally also an action group for other channels.
 
@@ -63,10 +53,3 @@ resource "azurerm_consumption_budget_subscription" "this" {
   }
 }
 
-output "budget_id" {
-  value = azurerm_consumption_budget_subscription.this.id
-}
-
-output "action_group_id" {
-  value = var.create_action_group ? azurerm_monitor_action_group.this[0].id : null
-}

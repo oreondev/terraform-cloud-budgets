@@ -1,0 +1,16 @@
+version: 2
+updates:
+  - package-ecosystem: terraform
+    directories:
+      - "/examples/aws"
+      - "/examples/azure"
+      - "/examples/gcp"
+      - "/modules/aws"
+      - "/modules/azure"
+      - "/modules/gcp"
+    schedule:
+      interval: monthly
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly

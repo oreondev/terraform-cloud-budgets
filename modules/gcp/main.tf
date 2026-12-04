@@ -1,13 +1,3 @@
-terraform {
-  required_version = ">= 1.5"
-  required_providers {
-    google = {
-      source  = "hashicorp/google"
-      version = ">= 5.0"
-    }
-  }
-}
-
 # A billing budget for one or more projects with email notification channels and alerts at
 # each threshold, on current and forecasted spend. Needs the Cloud Billing Budget API enabled
 # on the project that runs Terraform, and roles/billing.costsManager on the billing account.
@@ -61,10 +51,3 @@ resource "google_billing_budget" "this" {
   }
 }
 
-output "budget_name" {
-  value = google_billing_budget.this.name
-}
-
-output "notification_channel_ids" {
-  value = [for c in google_monitoring_notification_channel.email : c.id]
-}

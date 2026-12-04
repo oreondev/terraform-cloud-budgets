@@ -1,13 +1,3 @@
-terraform {
-  required_version = ">= 1.5"
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = ">= 5.0"
-    }
-  }
-}
-
 # One monthly cost budget with alerts at each threshold, delivered by email and an SNS topic
 # (so you can also route to Slack, PagerDuty or a Lambda).
 
@@ -88,11 +78,3 @@ resource "aws_budgets_budget" "this" {
   tags = var.tags
 }
 
-output "budget_name" {
-  value = aws_budgets_budget.this.name
-}
-
-output "sns_topic_arn" {
-  description = "Subscribe Slack/PagerDuty/Lambda here."
-  value       = aws_sns_topic.this.arn
-}
