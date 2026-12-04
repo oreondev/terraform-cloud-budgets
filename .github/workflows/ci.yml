@@ -8,7 +8,7 @@ jobs:
         module: [modules/aws, modules/azure, modules/gcp, examples/aws, examples/azure, examples/gcp]
     steps:
       - uses: actions/checkout@v4
-      - uses: hashicorp/setup-terraform@v3
+      - uses: hashicorp/setup-terraform@v4
         with:
           terraform_version: "1.9.8"
       - run: terraform fmt -check -recursive
